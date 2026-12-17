@@ -6,7 +6,7 @@ import org.openqa.selenium.JavascriptExecutor
 import org.openqa.selenium.WebDriver
 import org.openqa.selenium.WebDriverException
 import org.openqa.selenium.WebElement
-import org.openqa.selenium.support.events.EventFiringWebDriver
+import org.openqa.selenium.support.decorators.Decorated
 
 import com.applitools.eyes.BatchInfo
 import com.applitools.eyes.MatchLevel
@@ -80,7 +80,7 @@ class Utils {
 				message += "Test aborted. See URl: Undefined." + "\n"
 				exception = false
 			} else {
-				if (result.isNew()){
+				if (Boolean.TRUE.equals(result.isNew())){
 					message += 'New Baseline created. See URL: '+ result.getUrl() +  "\n"
 				}
 				else if ((result.getMismatches()!=0 || result.getMissing()!=0 )){
@@ -131,16 +131,15 @@ class Utils {
 	}
 
 	/**
-	 * Since 7.0 Katalon's Web Driver is wrapped inside EventFiringWebDriver which is incompatible
-	 * with RemoteWebDriver. This method attempts to unwrap it and get back the original web driver
+	 * Since 10.0.0 Katalon's Web Driver is a Selenium 4 decorated driver, which Eyes cannot use
+	 * as a RemoteWebDriver. This method attempts to unwrap it and get back the original web driver
 	 * @return The original WebDriver
 	 */
 	@CompileStatic
 	static WebDriver getDriverForEyes() {
 		WebDriver katalonWebDriver = DriverFactory.getWebDriver();
-		if(katalonWebDriver instanceof EventFiringWebDriver) {
-			EventFiringWebDriver eventFiring = (EventFiringWebDriver) DriverFactory.getWebDriver();
-			return eventFiring.getWrappedDriver();
+		if (katalonWebDriver instanceof Decorated) {
+			return (WebDriver) ((Decorated) katalonWebDriver).getOriginal();
 		}
 		return katalonWebDriver;
 	}

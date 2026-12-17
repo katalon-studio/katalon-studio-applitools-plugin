@@ -1,11 +1,10 @@
 plugins {
   id 'java'
   id 'groovy'
-  id "com.katalon.gradle-plugin" version "0.0.7"
+  id "com.katalon.gradle-plugin" version "0.2.0"
 }
 
 repositories {
-  jcenter()
   mavenCentral()
 }
 
@@ -32,12 +31,12 @@ jar {
 }
 
 task sourceJar(type: Jar, dependsOn: classes) {
-  classifier = 'sources'
+  archiveClassifier = 'sources'
   from sourceSets.main.groovy
 }
 
 dependencies {
-  compile('com.applitools:eyes-selenium-java3:3.188.0') {
+  implementation('com.applitools:eyes-selenium-java5:5.86.0') {
     exclude group: 'org.seleniumhq.selenium'
   }
 }
