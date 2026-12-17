@@ -36,13 +36,13 @@ public class BasicKeywords {
 		eyes.setBatch(batchInfo)
 		final WebDriver driver = Utils.getDriverForEyes();
 		if (Utils.APPLITOOLS_VIEW_PORT == null) {
-			driver = eyes.open(driver, Utils.APPNAME, testName)
+			eyes.open(driver, Utils.APPNAME, testName)
 			doCheckWindow(eyes, results)
 		} else {
 			for (int[] viewport: Utils.APPLITOOLS_VIEW_PORT) {
 				RectangleSize viewportSize = new RectangleSize(viewport[0], viewport[1])
 				KeywordUtil.logInfo("Use view port " + viewportSize)
-				driver = eyes.open(driver, Utils.APPNAME, testName, viewportSize)
+				eyes.open(driver, Utils.APPNAME, testName, viewportSize)
 				doCheckWindow(eyes, results)
 			}
 		}

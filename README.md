@@ -1,6 +1,12 @@
 # Katalon Studio Applitools Plugin
 
+## Compatibility
+
+This plugin uses the Applitools SDK `eyes-selenium-java5`, which needs Selenium 4. It needs Katalon Studio 10.0.0 or later. Katalon Studio 11.0.0 or later is recommended, because the SDK keeps background threads running and Katalon Studio ends the test process explicitly only from 11.0.0. Katalon Studio 9.x and earlier use Selenium 3 and need plugin version 1.0.5.
+
 ## Develop
+
+The build needs JDK 17 or later.
 
 ```
 ./gradlew clean katalonCopyDependencies
@@ -19,7 +25,7 @@ Match\ Level="STRICT"
 
 ## Package
 
-Make sure to open this project using Katalon Studio at least once.
+Make sure to open this project using Katalon Studio 10.0.0 or later at least once.
 
 ```
 ./gradlew clean katalonPluginPackage
